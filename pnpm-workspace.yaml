@@ -16,8 +16,8 @@ catalogs:
 
   dev:
     "@swc/core": "^1.16.21"
-    oxfmt: 0.76.0
-    oxlint: 1.91.0
+    oxfmt: 0.80.0
+    oxlint: 1.95.0
     oxlint-tsgolint: 7.0.2005
     swc-loader: "^0.2.7"
     typescript: "^7.0.2"
