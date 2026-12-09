@@ -1,6 +1,6 @@
 ignoreScripts: true
 catalogMode: prefer
-minimumReleaseAge: 5760
+minimumReleaseAge: 7200
 trustPolicy: no-downgrade
 strictDepBuilds: true
 blockExoticSubdeps: true
@@ -15,14 +15,14 @@ catalogs:
     "@actions/core": "^3.0.1"
 
   dev:
-    "@swc/core": "^1.16.21"
-    oxfmt: 0.80.0
-    oxlint: 1.95.0
-    oxlint-tsgolint: 7.0.2005
+    "@swc/core": "^1.16.22"
+    oxfmt: 0.81.0
+    oxlint: 1.96.0
+    oxlint-tsgolint: 7.0.2009
     swc-loader: "^0.2.7"
     typescript: "^7.0.2"
-    webpack: "^5.112.2"
+    webpack: "^5.113.0"
     webpack-cli: "^7.3.1"
 
   types:
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.11"
