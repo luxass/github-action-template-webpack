@@ -2406,6 +2406,57 @@ module.exports = PoolStats
 
 /***/ },
 
+/***/ 549
+(module) {
+
+
+
+module.exports = class DecoratorHandler {
+  #handler
+
+  constructor (handler) {
+    if (typeof handler !== 'object' || handler === null) {
+      throw new TypeError('handler must be an object')
+    }
+    this.#handler = handler
+  }
+
+  onConnect (...args) {
+    return this.#handler.onConnect?.(...args)
+  }
+
+  onError (...args) {
+    return this.#handler.onError?.(...args)
+  }
+
+  onUpgrade (...args) {
+    return this.#handler.onUpgrade?.(...args)
+  }
+
+  onResponseStarted (...args) {
+    return this.#handler.onResponseStarted?.(...args)
+  }
+
+  onHeaders (...args) {
+    return this.#handler.onHeaders?.(...args)
+  }
+
+  onData (...args) {
+    return this.#handler.onData?.(...args)
+  }
+
+  onComplete (...args) {
+    return this.#handler.onComplete?.(...args)
+  }
+
+  onBodySent (...args) {
+    return this.#handler.onBodySent?.(...args)
+  }
+}
+
+
+/***/ },
+
 /***/ 170
 (module, __unused_webpack_exports, __webpack_require__) {
 
@@ -2645,17 +2696,17 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("util");
 /******/ });
 /************************************************************************/
 /******/ // The module cache
-/******/ const __webpack_module_cache__ = {};
+/******/ var __webpack_module_cache__ = {};
 /******/ 
 /******/ // The require function
 /******/ function __webpack_require__(moduleId) {
 /******/ 	// Check if module is in cache
-/******/ 	const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 	var cachedModule = __webpack_module_cache__[moduleId];
 /******/ 	if (cachedModule !== undefined) {
 /******/ 		return cachedModule.exports;
 /******/ 	}
 /******/ 	// Create a new module (and put it into the cache)
-/******/ 	const module = __webpack_module_cache__[moduleId] = {
+/******/ 	var module = __webpack_module_cache__[moduleId] = {
 /******/ 		// no module.id needed
 /******/ 		// no module.loaded needed
 /******/ 		exports: {}
@@ -2701,8 +2752,8 @@ const Agent = (agent_namespaceFn())
 const ProxyAgent = (proxy_agent_namespaceFn())
 const EnvHttpProxyAgent = (env_http_proxy_agent_namespaceFn())
 const RetryAgent = (retry_agent_namespaceFn())
-const errors = (errors_namespaceFn())
-const util = (util_namespaceFn())
+const errors = (errors_namespaceFn(1))
+const util = (util_namespaceFn(1))
 const { InvalidArgumentError } = errors
 const api = (api_namespaceFn())
 const buildConnector = (connect_namespaceFn())
@@ -2712,7 +2763,7 @@ const MockPool = (mock_pool_namespaceFn())
 const mockErrors = (mock_errors_namespaceFn())
 const RetryHandler = (retry_handler_namespaceFn())
 const { getGlobalDispatcher, setGlobalDispatcher } = (lib_global_namespaceFn())
-const DecoratorHandler = (decorator_handler_namespaceFn())
+const DecoratorHandler = 0
 const RedirectHandler = (redirect_handler_namespaceFn())
 const createRedirectInterceptor = (redirect_interceptor_namespaceFn())
 
@@ -2728,7 +2779,7 @@ Object.assign(Dispatcher.prototype, api)
 /* unused reexport */ RetryAgent
 /* unused reexport */ RetryHandler
 
-/* unused reexport */ DecoratorHandler
+/* unused reexport */ 0
 /* unused reexport */ RedirectHandler
 /* unused reexport */ createRedirectInterceptor
 __webpack_unused_export__ = {
@@ -2813,7 +2864,7 @@ __webpack_unused_export__ = async function fetch (init, options = undefined) {
 /* unused reexport */ ;(response_namespaceFn().Response)
 /* unused reexport */ ;(fetch_request_namespaceFn().Request)
 /* unused reexport */ ;(formdata_namespaceFn().FormData)
-__webpack_unused_export__ = globalThis.File ?? (external_node_buffer_namespaceFn().File)
+__webpack_unused_export__ = globalThis.File ?? (external_node_buffer_namespaceFn(1).File)
 /* unused reexport */ ;/* unused export */ (filereader_namespaceFn(), undefined)
 
 const { setGlobalOrigin, getGlobalOrigin } = (global_namespaceFn())
@@ -2864,7 +2915,7 @@ __webpack_unused_export__ = EventSource
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/api/abort-signal.js
-var abort_signal_namespaceFn = () => {
+const abort_signal_namespaceFn = () => {
 	return __webpack_require__(594);
 };
 
@@ -2872,11 +2923,11 @@ var abort_signal_namespaceFn = () => {
 var api_connect_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 const { AsyncResource } = (external_node_async_hooks_namespaceFn())
-const { InvalidArgumentError, SocketError } = (errors_namespaceFn())
-const util = (util_namespaceFn())
-const { addSignal, removeSignal } = (abort_signal_namespaceFn())
+const { InvalidArgumentError, SocketError } = (errors_namespaceFn(1))
+const util = (util_namespaceFn(1))
+const { addSignal, removeSignal } = (abort_signal_namespaceFn(1))
 
 class ConnectHandler extends AsyncResource {
   constructor (opts, callback) {
@@ -2989,16 +3040,16 @@ const {
   Readable,
   Duplex,
   PassThrough
-} = (external_node_stream_namespaceFn())
+} = (external_node_stream_namespaceFn(1))
 const {
   InvalidArgumentError,
   InvalidReturnValueError,
   RequestAbortedError
-} = (errors_namespaceFn())
-const util = (util_namespaceFn())
+} = (errors_namespaceFn(1))
+const util = (util_namespaceFn(1))
 const { AsyncResource } = (external_node_async_hooks_namespaceFn())
-const { addSignal, removeSignal } = (abort_signal_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const { addSignal, removeSignal } = (abort_signal_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
 
 const kResume = Symbol('resume')
 
@@ -3241,11 +3292,11 @@ module.exports = pipeline
 var api_request_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const assert = (external_node_assert_namespaceFn())
-const { Readable } = (readable_namespaceFn())
-const { InvalidArgumentError, RequestAbortedError } = (errors_namespaceFn())
-const util = (util_namespaceFn())
-const { getResolveErrorBodyCallback } = (api_util_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const { Readable } = (readable_namespaceFn(1))
+const { InvalidArgumentError, RequestAbortedError } = (errors_namespaceFn(1))
+const util = (util_namespaceFn(1))
+const { getResolveErrorBodyCallback } = (api_util_namespaceFn(1))
 const { AsyncResource } = (external_node_async_hooks_namespaceFn())
 
 class RequestHandler extends AsyncResource {
@@ -3460,13 +3511,13 @@ module.exports.RequestHandler = RequestHandler
 var api_stream_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const assert = (external_node_assert_namespaceFn())
-const { finished, PassThrough } = (external_node_stream_namespaceFn())
-const { InvalidArgumentError, InvalidReturnValueError } = (errors_namespaceFn())
-const util = (util_namespaceFn())
-const { getResolveErrorBodyCallback } = (api_util_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const { finished, PassThrough } = (external_node_stream_namespaceFn(1))
+const { InvalidArgumentError, InvalidReturnValueError } = (errors_namespaceFn(1))
+const util = (util_namespaceFn(1))
+const { getResolveErrorBodyCallback } = (api_util_namespaceFn(1))
 const { AsyncResource } = (external_node_async_hooks_namespaceFn())
-const { addSignal, removeSignal } = (abort_signal_namespaceFn())
+const { addSignal, removeSignal } = (abort_signal_namespaceFn(1))
 
 class StreamHandler extends AsyncResource {
   constructor (opts, factory, callback) {
@@ -3685,11 +3736,11 @@ module.exports = stream
 var api_upgrade_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { InvalidArgumentError, SocketError } = (errors_namespaceFn())
+const { InvalidArgumentError, SocketError } = (errors_namespaceFn(1))
 const { AsyncResource } = (external_node_async_hooks_namespaceFn())
-const util = (util_namespaceFn())
-const { addSignal, removeSignal } = (abort_signal_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const util = (util_namespaceFn(1))
+const { addSignal, removeSignal } = (abort_signal_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
 
 class UpgradeHandler extends AsyncResource {
   constructor (opts, callback) {
@@ -3807,12 +3858,12 @@ module.exports.connect = (api_connect_namespaceFn())
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/api/readable.js
-var readable_namespaceFn = () => {
+const readable_namespaceFn = () => {
 	return __webpack_require__(507);
 };
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/api/util.js
-var api_util_namespaceFn = () => {
+const api_util_namespaceFn = () => {
 	return __webpack_require__(851);
 };
 
@@ -3820,10 +3871,10 @@ var api_util_namespaceFn = () => {
 var connect_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const net = (external_node_net_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const util = (util_namespaceFn())
-const { InvalidArgumentError, ConnectTimeoutError } = (errors_namespaceFn())
+const net = (external_node_net_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
+const util = (util_namespaceFn(1))
+const { InvalidArgumentError, ConnectTimeoutError } = (errors_namespaceFn(1))
 const timers = (timers_namespaceFn())
 
 function noop () {}
@@ -3909,7 +3960,7 @@ function buildConnector ({ allowH2, maxCachedSessions, socketPath, timeout, sess
     let socket
     if (protocol === 'https:') {
       if (!tls) {
-        tls = (external_node_tls_namespaceFn())
+        tls = (external_node_tls_namespaceFn(1))
       }
       servername = servername || options.servername || util.getServerName(host) || null
 
@@ -4062,7 +4113,7 @@ module.exports = buildConnector
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/core/constants.js
-var constants_namespaceFn = () => {
+const constants_namespaceFn = () => {
 	return __webpack_require__(819);
 };
 
@@ -4070,7 +4121,7 @@ var constants_namespaceFn = () => {
 var diagnostics_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 const diagnosticsChannel = (external_node_diagnostics_channel_namespaceFn())
-const util = (external_node_util_namespaceFn())
+const util = (external_node_util_namespaceFn(1))
 
 const undiciDebugLog = util.debuglog('undici')
 const fetchDebuglog = util.debuglog('fetch')
@@ -4274,7 +4325,7 @@ module.exports = {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/core/errors.js
-var errors_namespaceFn = () => {
+const errors_namespaceFn = () => {
 	return __webpack_require__(607);
 };
 
@@ -4285,8 +4336,8 @@ var request_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 const {
   InvalidArgumentError,
   NotSupportedError
-} = (errors_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+} = (errors_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
 const {
   isValidHTTPToken,
   isValidHeaderValue,
@@ -4300,9 +4351,9 @@ const {
   validateHandler,
   getServerName,
   normalizedMethodRecords
-} = (util_namespaceFn())
+} = (util_namespaceFn(1))
 const { channels } = (diagnostics_namespaceFn())
-const { headerNameLowerCasedRecord } = (constants_namespaceFn())
+const { headerNameLowerCasedRecord } = (constants_namespaceFn(1))
 
 // Verifies that a given path is valid does not contain control chars \x00 to \x20
 const invalidPathRegex = /[^\u0021-\u00ff]/
@@ -4689,12 +4740,12 @@ module.exports = Request
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/core/symbols.js
-var symbols_namespaceFn = () => {
+const symbols_namespaceFn = () => {
 	return __webpack_require__(359);
 };
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/core/util.js
-var util_namespaceFn = () => {
+const util_namespaceFn = () => {
 	return __webpack_require__(204);
 };
 
@@ -4702,12 +4753,12 @@ var util_namespaceFn = () => {
 var agent_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { InvalidArgumentError } = (errors_namespaceFn())
-const { kClients, kRunning, kClose, kDestroy, kDispatch, kInterceptors } = (symbols_namespaceFn())
+const { InvalidArgumentError } = (errors_namespaceFn(1))
+const { kClients, kRunning, kClose, kDestroy, kDispatch, kInterceptors } = (symbols_namespaceFn(1))
 const DispatcherBase = (dispatcher_base_namespaceFn())
 const Pool = (pool_namespaceFn())
 const Client = (client_namespaceFn())
-const util = (util_namespaceFn())
+const util = (util_namespaceFn(1))
 const createRedirectInterceptor = (redirect_interceptor_namespaceFn())
 
 const kOnConnect = Symbol('onConnect')
@@ -4839,7 +4890,7 @@ var balanced_pool_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => 
 const {
   BalancedPoolMissingUpstreamError,
   InvalidArgumentError
-} = (errors_namespaceFn())
+} = (errors_namespaceFn(1))
 const {
   PoolBase,
   kClients,
@@ -4849,8 +4900,8 @@ const {
   kGetDispatcher
 } = (pool_base_namespaceFn())
 const Pool = (pool_namespaceFn())
-const { kUrl, kInterceptors } = (symbols_namespaceFn())
-const { parseOrigin } = (util_namespaceFn())
+const { kUrl, kInterceptors } = (symbols_namespaceFn(1))
+const { parseOrigin } = (util_namespaceFn(1))
 const kFactory = Symbol('factory')
 
 const kOptions = Symbol('options')
@@ -5052,8 +5103,8 @@ var client_h1_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 /* global WebAssembly */
 
-const assert = (external_node_assert_namespaceFn())
-const util = (util_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const util = (util_namespaceFn(1))
 const { channels } = (diagnostics_namespaceFn())
 const timers = (timers_namespaceFn())
 const {
@@ -5067,7 +5118,7 @@ const {
   BodyTimeoutError,
   HTTPParserError,
   ResponseExceededMaxSizeError
-} = (errors_namespaceFn())
+} = (errors_namespaceFn(1))
 const {
   kUrl,
   kReset,
@@ -5100,7 +5151,7 @@ const {
   kOnError,
   kResume,
   kHTTPContext
-} = (symbols_namespaceFn())
+} = (symbols_namespaceFn(1))
 
 const constants = (llhttp_constants_namespaceFn())
 const EMPTY_BUF = Buffer.alloc(0)
@@ -5111,11 +5162,11 @@ const removeAllListeners = util.removeAllListeners
 let extractBody
 
 async function lazyllhttp () {
-  const llhttpWasmData = process.env.JEST_WORKER_ID ? (llhttp_wasm_namespaceFn()) : undefined
+  const llhttpWasmData = process.env.JEST_WORKER_ID ? (llhttp_wasm_namespaceFn(1)) : undefined
 
   let mod
   try {
-    mod = await WebAssembly.compile((llhttp_simd_wasm_namespaceFn()))
+    mod = await WebAssembly.compile((llhttp_simd_wasm_namespaceFn(1)))
   } catch (e) {
     /* istanbul ignore next */
 
@@ -5123,7 +5174,7 @@ async function lazyllhttp () {
     // being enabled, but the occurring of this other error
     // * https://github.com/emscripten-core/emscripten/issues/11495
     // got me to remove that check to avoid breaking Node 12.
-    mod = await WebAssembly.compile(llhttpWasmData || (llhttp_wasm_namespaceFn()))
+    mod = await WebAssembly.compile(llhttpWasmData || (llhttp_wasm_namespaceFn(1)))
   }
 
   return await WebAssembly.instantiate(mod, {
@@ -6425,15 +6476,15 @@ module.exports = connectH1
 var client_h2_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const assert = (external_node_assert_namespaceFn())
-const { pipeline } = (external_node_stream_namespaceFn())
-const util = (util_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const { pipeline } = (external_node_stream_namespaceFn(1))
+const util = (util_namespaceFn(1))
 const {
   RequestContentLengthMismatchError,
   RequestAbortedError,
   SocketError,
   InformationalError
-} = (errors_namespaceFn())
+} = (errors_namespaceFn(1))
 const {
   kUrl,
   kReset,
@@ -6452,7 +6503,7 @@ const {
   kResume,
   kSize,
   kHTTPContext
-} = (symbols_namespaceFn())
+} = (symbols_namespaceFn(1))
 
 const kOpenStreams = Symbol('open streams')
 
@@ -6464,7 +6515,7 @@ let h2ExperimentalWarned = false
 /** @type {import('http2')} */
 let http2
 try {
-  http2 = (external_node_http2_namespaceFn())
+  http2 = (external_node_http2_namespaceFn(1))
 } catch {
   // @ts-ignore
   http2 = { constants: {} }
@@ -7176,10 +7227,10 @@ var client_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 
-const assert = (external_node_assert_namespaceFn())
-const net = (external_node_net_namespaceFn())
-const http = (external_node_http_namespaceFn())
-const util = (util_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const net = (external_node_net_namespaceFn(1))
+const http = (external_node_http_namespaceFn(1))
+const util = (util_namespaceFn(1))
 const { channels } = (diagnostics_namespaceFn())
 const Request = (request_namespaceFn())
 const DispatcherBase = (dispatcher_base_namespaceFn())
@@ -7187,7 +7238,7 @@ const {
   InvalidArgumentError,
   InformationalError,
   ClientDestroyedError
-} = (errors_namespaceFn())
+} = (errors_namespaceFn(1))
 const buildConnector = (connect_namespaceFn())
 const {
   kUrl,
@@ -7230,7 +7281,7 @@ const {
   kHTTPContext,
   kMaxConcurrentStreams,
   kResume
-} = (symbols_namespaceFn())
+} = (symbols_namespaceFn(1))
 const connectH1 = (client_h1_namespaceFn())
 const connectH2 = (client_h2_namespaceFn())
 let deprecatedInterceptorWarned = false
@@ -7806,8 +7857,8 @@ const {
   ClientDestroyedError,
   ClientClosedError,
   InvalidArgumentError
-} = (errors_namespaceFn())
-const { kDestroy, kClose, kClosed, kDestroyed, kDispatch, kInterceptors } = (symbols_namespaceFn())
+} = (errors_namespaceFn(1))
+const { kDestroy, kClose, kClosed, kDestroyed, kDispatch, kInterceptors } = (symbols_namespaceFn(1))
 
 const kOnDestroyed = Symbol('onDestroyed')
 const kOnClosed = Symbol('onClosed')
@@ -7995,7 +8046,7 @@ module.exports = DispatcherBase
 // MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/dispatcher/dispatcher.js
 var dispatcher_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
-const EventEmitter = (external_node_events_namespaceFn())
+const EventEmitter = (external_node_events_namespaceFn(1))
 
 class Dispatcher extends EventEmitter {
   dispatch () {
@@ -8067,7 +8118,7 @@ var env_http_proxy_agent_namespaceFn = /*#__PURE__*/__webpack_require__.cw((modu
 
 
 const DispatcherBase = (dispatcher_base_namespaceFn())
-const { kClose, kDestroy, kClosed, kDestroyed, kDispatch, kNoProxyAgent, kHttpProxyAgent, kHttpsProxyAgent } = (symbols_namespaceFn())
+const { kClose, kDestroy, kClosed, kDestroyed, kDispatch, kNoProxyAgent, kHttpProxyAgent, kHttpsProxyAgent } = (symbols_namespaceFn(1))
 const ProxyAgent = (proxy_agent_namespaceFn())
 const Agent = (agent_namespaceFn())
 
@@ -8355,8 +8406,8 @@ var pool_base_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 const DispatcherBase = (dispatcher_base_namespaceFn())
 const FixedQueue = (fixed_queue_namespaceFn())
-const { kConnected, kSize, kRunning, kPending, kQueued, kBusy, kFree, kUrl, kClose, kDestroy, kDispatch } = (symbols_namespaceFn())
-const PoolStats = (pool_stats_namespaceFn())
+const { kConnected, kSize, kRunning, kPending, kQueued, kBusy, kFree, kUrl, kClose, kDestroy, kDispatch } = (symbols_namespaceFn(1))
+const PoolStats = (pool_stats_namespaceFn(1))
 
 const kClients = Symbol('clients')
 const kNeedDrain = Symbol('needDrain')
@@ -8549,7 +8600,7 @@ module.exports = {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/dispatcher/pool-stats.js
-var pool_stats_namespaceFn = () => {
+const pool_stats_namespaceFn = () => {
 	return __webpack_require__(978);
 };
 
@@ -8567,9 +8618,9 @@ const {
 const Client = (client_namespaceFn())
 const {
   InvalidArgumentError
-} = (errors_namespaceFn())
-const util = (util_namespaceFn())
-const { kUrl, kInterceptors } = (symbols_namespaceFn())
+} = (errors_namespaceFn(1))
+const util = (util_namespaceFn(1))
+const { kUrl, kInterceptors } = (symbols_namespaceFn(1))
 const buildConnector = (connect_namespaceFn())
 
 const kOptions = Symbol('options')
@@ -8669,12 +8720,12 @@ module.exports = Pool
 var proxy_agent_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = (symbols_namespaceFn())
+const { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = (symbols_namespaceFn(1))
 const { URL } = (external_node_url_namespaceFn())
 const Agent = (agent_namespaceFn())
 const Pool = (pool_namespaceFn())
 const DispatcherBase = (dispatcher_base_namespaceFn())
-const { InvalidArgumentError, RequestAbortedError, SecureProxyConnectionError } = (errors_namespaceFn())
+const { InvalidArgumentError, RequestAbortedError, SecureProxyConnectionError } = (errors_namespaceFn(1))
 const buildConnector = (connect_namespaceFn())
 const Client = (client_namespaceFn())
 
@@ -8991,7 +9042,7 @@ var lib_global_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 // We include a version number for the Dispatcher API. In case of breaking changes,
 // this version number must be increased to avoid conflicts.
 const globalDispatcher = Symbol.for('undici.globalDispatcher.1')
-const { InvalidArgumentError } = (errors_namespaceFn())
+const { InvalidArgumentError } = (errors_namespaceFn(1))
 const Agent = (agent_namespaceFn())
 
 if (getGlobalDispatcher() === undefined) {
@@ -9021,64 +9072,20 @@ module.exports = {
 
 });
 
-// MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/handler/decorator-handler.js
-var decorator_handler_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
-
-
-module.exports = class DecoratorHandler {
-  #handler
-
-  constructor (handler) {
-    if (typeof handler !== 'object' || handler === null) {
-      throw new TypeError('handler must be an object')
-    }
-    this.#handler = handler
-  }
-
-  onConnect (...args) {
-    return this.#handler.onConnect?.(...args)
-  }
-
-  onError (...args) {
-    return this.#handler.onError?.(...args)
-  }
-
-  onUpgrade (...args) {
-    return this.#handler.onUpgrade?.(...args)
-  }
-
-  onResponseStarted (...args) {
-    return this.#handler.onResponseStarted?.(...args)
-  }
-
-  onHeaders (...args) {
-    return this.#handler.onHeaders?.(...args)
-  }
-
-  onData (...args) {
-    return this.#handler.onData?.(...args)
-  }
-
-  onComplete (...args) {
-    return this.#handler.onComplete?.(...args)
-  }
-
-  onBodySent (...args) {
-    return this.#handler.onBodySent?.(...args)
-  }
-}
-
-});
+// EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/handler/decorator-handler.js
+const decorator_handler_namespaceFn = () => {
+	return __webpack_require__(549);
+};
 
 // MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/handler/redirect-handler.js
 var redirect_handler_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const util = (util_namespaceFn())
-const { kBodyUsed } = (symbols_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const { InvalidArgumentError } = (errors_namespaceFn())
-const EE = (external_node_events_namespaceFn())
+const util = (util_namespaceFn(1))
+const { kBodyUsed } = (symbols_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
+const { InvalidArgumentError } = (errors_namespaceFn(1))
+const EE = (external_node_events_namespaceFn(1))
 
 const redirectableStatusCodes = [300, 301, 302, 303, 307, 308]
 
@@ -9310,16 +9317,16 @@ module.exports = RedirectHandler
 // MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/handler/retry-handler.js
 var retry_handler_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 
-const { kRetryHandlerDefaultRetry } = (symbols_namespaceFn())
-const { RequestRetryError } = (errors_namespaceFn())
+const { kRetryHandlerDefaultRetry } = (symbols_namespaceFn(1))
+const { RequestRetryError } = (errors_namespaceFn(1))
 const {
   isDisturbed,
   parseHeaders,
   parseRangeHeader,
   wrapRequestBody
-} = (util_namespaceFn())
+} = (util_namespaceFn(1))
 
 function calculateRetryAfterHeader (retryAfter) {
   const current = Date.now()
@@ -9689,10 +9696,10 @@ module.exports = RetryHandler
 // MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/interceptor/dns.js
 var dns_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
-const { isIP } = (external_node_net_namespaceFn())
+const { isIP } = (external_node_net_namespaceFn(1))
 const { lookup } = (external_node_dns_namespaceFn())
-const DecoratorHandler = (decorator_handler_namespaceFn())
-const { InvalidArgumentError, InformationalError } = (errors_namespaceFn())
+const DecoratorHandler = (decorator_handler_namespaceFn(1))
+const { InvalidArgumentError, InformationalError } = (errors_namespaceFn(1))
 const maxInt = Math.pow(2, 31) - 1
 
 class DNSInstance {
@@ -10070,9 +10077,9 @@ module.exports = interceptorOpts => {
 var dump_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const util = (util_namespaceFn())
-const { InvalidArgumentError, RequestAbortedError } = (errors_namespaceFn())
-const DecoratorHandler = (decorator_handler_namespaceFn())
+const util = (util_namespaceFn(1))
+const { InvalidArgumentError, RequestAbortedError } = (errors_namespaceFn(1))
+const DecoratorHandler = (decorator_handler_namespaceFn(1))
 
 class DumpHandler extends DecoratorHandler {
   #maxSize = 1024 * 1024
@@ -10555,12 +10562,12 @@ __webpack_unused_export__ = {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/llhttp/llhttp-wasm.js
-var llhttp_wasm_namespaceFn = () => {
+const llhttp_wasm_namespaceFn = () => {
 	return __webpack_require__(170);
 };
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/llhttp/llhttp_simd-wasm.js
-var llhttp_simd_wasm_namespaceFn = () => {
+const llhttp_simd_wasm_namespaceFn = () => {
 	return __webpack_require__(302);
 };
 
@@ -10588,7 +10595,7 @@ exports.enumToMap = enumToMap;
 var mock_agent_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { kClients } = (symbols_namespaceFn())
+const { kClients } = (symbols_namespaceFn(1))
 const Agent = (agent_namespaceFn())
 const {
   kAgent,
@@ -10604,10 +10611,10 @@ const {
 const MockClient = (mock_client_namespaceFn())
 const MockPool = (mock_pool_namespaceFn())
 const { matchValue, buildMockOptions } = (mock_utils_namespaceFn())
-const { InvalidArgumentError, UndiciError } = (errors_namespaceFn())
+const { InvalidArgumentError, UndiciError } = (errors_namespaceFn(1))
 const Dispatcher = (dispatcher_namespaceFn())
-const Pluralizer = (pluralizer_namespaceFn())
-const PendingInterceptorsFormatter = (pending_interceptors_formatter_namespaceFn())
+const Pluralizer = (pluralizer_namespaceFn(1))
+const PendingInterceptorsFormatter = (pending_interceptors_formatter_namespaceFn(1))
 
 class MockAgent extends Dispatcher {
   constructor (opts) {
@@ -10753,7 +10760,7 @@ module.exports = MockAgent
 var mock_client_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { promisify } = (external_node_util_namespaceFn())
+const { promisify } = (external_node_util_namespaceFn(1))
 const Client = (client_namespaceFn())
 const { buildMockDispatch } = (mock_utils_namespaceFn())
 const {
@@ -10766,8 +10773,8 @@ const {
   kConnected
 } = (mock_symbols_namespaceFn())
 const { MockInterceptor } = (mock_interceptor_namespaceFn())
-const Symbols = (symbols_namespaceFn())
-const { InvalidArgumentError } = (errors_namespaceFn())
+const Symbols = (symbols_namespaceFn(1))
+const { InvalidArgumentError } = (errors_namespaceFn(1))
 
 /**
  * MockClient provides an API that extends the Client to influence the mockDispatches.
@@ -10817,7 +10824,7 @@ module.exports = MockClient
 var mock_errors_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { UndiciError } = (errors_namespaceFn())
+const { UndiciError } = (errors_namespaceFn(1))
 
 const kMockNotMatchedError = Symbol.for('undici.error.UND_MOCK_ERR_MOCK_NOT_MATCHED')
 
@@ -10860,8 +10867,8 @@ const {
   kContentLength,
   kMockDispatch
 } = (mock_symbols_namespaceFn())
-const { InvalidArgumentError } = (errors_namespaceFn())
-const { buildURL } = (util_namespaceFn())
+const { InvalidArgumentError } = (errors_namespaceFn(1))
+const { buildURL } = (util_namespaceFn(1))
 
 /**
  * Defines the scope API for an interceptor reply
@@ -11063,7 +11070,7 @@ __webpack_unused_export__ = MockScope
 var mock_pool_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { promisify } = (external_node_util_namespaceFn())
+const { promisify } = (external_node_util_namespaceFn(1))
 const Pool = (pool_namespaceFn())
 const { buildMockDispatch } = (mock_utils_namespaceFn())
 const {
@@ -11076,8 +11083,8 @@ const {
   kConnected
 } = (mock_symbols_namespaceFn())
 const { MockInterceptor } = (mock_interceptor_namespaceFn())
-const Symbols = (symbols_namespaceFn())
-const { InvalidArgumentError } = (errors_namespaceFn())
+const Symbols = (symbols_namespaceFn(1))
+const { InvalidArgumentError } = (errors_namespaceFn(1))
 
 /**
  * MockPool provides an API that extends the Pool to influence the mockDispatches.
@@ -11163,13 +11170,13 @@ const {
   kOrigin,
   kGetNetConnect
 } = (mock_symbols_namespaceFn())
-const { buildURL } = (util_namespaceFn())
-const { STATUS_CODES } = (external_node_http_namespaceFn())
+const { buildURL } = (util_namespaceFn(1))
+const { STATUS_CODES } = (external_node_http_namespaceFn(1))
 const {
   types: {
     isPromise
   }
-} = (external_node_util_namespaceFn())
+} = (external_node_util_namespaceFn(1))
 
 function matchValue (match, value) {
   if (typeof match === 'string') {
@@ -11524,12 +11531,12 @@ module.exports = {
 });
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/mock/pending-interceptors-formatter.js
-var pending_interceptors_formatter_namespaceFn = () => {
+const pending_interceptors_formatter_namespaceFn = () => {
 	return __webpack_require__(490);
 };
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/mock/pluralizer.js
-var pluralizer_namespaceFn = () => {
+const pluralizer_namespaceFn = () => {
 	return __webpack_require__(981);
 };
 
@@ -11967,14 +11974,14 @@ var cache_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 const { kConstruct } = (cache_symbols_namespaceFn())
 const { urlEquals, getFieldValues } = (cache_util_namespaceFn())
-const { kEnumerableProperty, isDisturbed } = (util_namespaceFn())
+const { kEnumerableProperty, isDisturbed } = (util_namespaceFn(1))
 const { webidl } = (webidl_namespaceFn())
 const { Response, cloneResponse, fromInnerResponse } = (response_namespaceFn())
 const { Request, fromInnerRequest } = (fetch_request_namespaceFn())
 const { kState } = (fetch_symbols_namespaceFn())
 const { fetching } = (fetch_namespaceFn())
 const { urlIsHttpHttpsScheme, createDeferredPromise, readAllBytes } = (fetch_util_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 
 /**
  * @see https://w3c.github.io/ServiceWorker/#dfn-cache-batch-operation
@@ -12832,7 +12839,7 @@ var cachestorage_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 const { kConstruct } = (cache_symbols_namespaceFn())
 const { Cache } = (cache_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
-const { kEnumerableProperty } = (util_namespaceFn())
+const { kEnumerableProperty } = (util_namespaceFn(1))
 
 class CacheStorage {
   /**
@@ -12987,7 +12994,7 @@ var cache_symbols_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => 
 
 
 module.exports = {
-  kConstruct: (symbols_namespaceFn().kConstruct)
+  kConstruct: (symbols_namespaceFn(1).kConstruct)
 }
 
 });
@@ -12996,7 +13003,7 @@ module.exports = {
 var cache_util_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 const { URLSerializer } = (data_url_namespaceFn())
 const { isValidHeaderName } = (fetch_util_namespaceFn())
 
@@ -13255,7 +13262,7 @@ var parse_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 const { maxNameValuePairSize, maxAttributeValueSize } = (cookies_constants_namespaceFn())
 const { isCTLExcludingHtab } = (cookies_util_namespaceFn())
 const { collectASequenceOfCodePointsFast } = (data_url_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 
 /**
  * @description Parses the field-value attributes of a set-cookie header string.
@@ -13860,7 +13867,7 @@ module.exports = {
 // MODULE: ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/lib/web/eventsource/eventsource-stream.js
 var eventsource_stream_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
-const { Transform } = (external_node_stream_namespaceFn())
+const { Transform } = (external_node_stream_namespaceFn(1))
 const { isASCIINumber, isValidLastEventId } = (eventsource_util_namespaceFn())
 
 /**
@@ -14264,7 +14271,7 @@ module.exports = {
 var eventsource_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { pipeline } = (external_node_stream_namespaceFn())
+const { pipeline } = (external_node_stream_namespaceFn(1))
 const { fetching } = (fetch_namespaceFn())
 const { makeRequest } = (fetch_request_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
@@ -14273,7 +14280,7 @@ const { parseMIMEType } = (data_url_namespaceFn())
 const { createFastMessageEvent } = (events_namespaceFn())
 const { isNetworkError } = (response_namespaceFn())
 const { delay } = (eventsource_util_namespaceFn())
-const { kEnumerableProperty } = (util_namespaceFn())
+const { kEnumerableProperty } = (util_namespaceFn(1))
 const { environmentSettingsObject } = (fetch_util_namespaceFn())
 
 let experimentalWarned = false
@@ -14791,7 +14798,7 @@ module.exports = {
 var body_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const util = (util_namespaceFn())
+const util = (util_namespaceFn(1))
 const {
   ReadableStreamFrom,
   isBlobLike,
@@ -14805,9 +14812,9 @@ const {
 const { FormData } = (formdata_namespaceFn())
 const { kState } = (fetch_symbols_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
-const { Blob } = (external_node_buffer_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const { isErrored, isDisturbed } = (external_node_stream_namespaceFn())
+const { Blob } = (external_node_buffer_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
+const { isErrored, isDisturbed } = (external_node_stream_namespaceFn(1))
 const { isArrayBuffer } = (types_namespaceFn())
 const { serializeAMimeType } = (data_url_namespaceFn())
 const { multipartFormDataParser } = (formdata_parser_namespaceFn())
@@ -15454,7 +15461,7 @@ module.exports = {
 var data_url_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 
 const encoder = new TextEncoder()
 
@@ -16203,7 +16210,7 @@ module.exports = {
 var dispatcher_weakref_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { kConnected, kSize } = (symbols_namespaceFn())
+const { kConnected, kSize } = (symbols_namespaceFn(1))
 
 class CompatWeakRef {
   constructor (value) {
@@ -16254,7 +16261,7 @@ module.exports = function () {
 var file_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { Blob, File } = (external_node_buffer_namespaceFn())
+const { Blob, File } = (external_node_buffer_namespaceFn(1))
 const { kState } = (fetch_symbols_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
 
@@ -16385,13 +16392,13 @@ module.exports = { FileLike, isFileLike }
 var formdata_parser_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { isUSVString, bufferToLowerCasedHeaderName } = (util_namespaceFn())
+const { isUSVString, bufferToLowerCasedHeaderName } = (util_namespaceFn(1))
 const { utf8DecodeBytes } = (fetch_util_namespaceFn())
 const { HTTP_TOKEN_CODEPOINTS, isomorphicDecode } = (data_url_namespaceFn())
 const { isFileLike } = (file_namespaceFn())
 const { makeEntry } = (formdata_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const { File: NodeFile } = (external_node_buffer_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const { File: NodeFile } = (external_node_buffer_namespaceFn(1))
 
 const File = globalThis.File ?? NodeFile
 
@@ -16866,11 +16873,11 @@ var formdata_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 const { isBlobLike, iteratorMixin } = (fetch_util_namespaceFn())
 const { kState } = (fetch_symbols_namespaceFn())
-const { kEnumerableProperty } = (util_namespaceFn())
+const { kEnumerableProperty } = (util_namespaceFn(1))
 const { FileLike, isFileLike } = (file_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
-const { File: NativeFile } = (external_node_buffer_namespaceFn())
-const nodeUtil = (external_node_util_namespaceFn())
+const { File: NativeFile } = (external_node_buffer_namespaceFn(1))
+const nodeUtil = (external_node_util_namespaceFn(1))
 
 /** @type {globalThis['File']} */
 const File = globalThis.File ?? NativeFile
@@ -17168,16 +17175,16 @@ var headers_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 
-const { kConstruct } = (symbols_namespaceFn())
-const { kEnumerableProperty } = (util_namespaceFn())
+const { kConstruct } = (symbols_namespaceFn(1))
+const { kEnumerableProperty } = (util_namespaceFn(1))
 const {
   iteratorMixin,
   isValidHeaderName,
   isValidHeaderValue
 } = (fetch_util_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const util = (external_node_util_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
+const util = (external_node_util_namespaceFn(1))
 
 const kHeadersMap = Symbol('headers map')
 const kHeadersSortedMap = Symbol('headers map sorted')
@@ -17906,7 +17913,7 @@ const {
   extractMimeType
 } = (fetch_util_namespaceFn())
 const { kState, kDispatcher } = (fetch_symbols_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const assert = (external_node_assert_namespaceFn(1))
 const { safelyExtractBody, extractBody } = (body_namespaceFn())
 const {
   redirectStatusSet,
@@ -17915,13 +17922,13 @@ const {
   requestBodyHeader,
   subresourceSet
 } = (fetch_constants_namespaceFn())
-const EE = (external_node_events_namespaceFn())
-const { Readable, pipeline, finished } = (external_node_stream_namespaceFn())
-const { addAbortListener, isErrored, isReadable, bufferToLowerCasedHeaderName } = (util_namespaceFn())
+const EE = (external_node_events_namespaceFn(1))
+const { Readable, pipeline, finished } = (external_node_stream_namespaceFn(1))
+const { addAbortListener, isErrored, isReadable, bufferToLowerCasedHeaderName } = (util_namespaceFn(1))
 const { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = (data_url_namespaceFn())
 const { getGlobalDispatcher } = (lib_global_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
-const { STATUS_CODES } = (external_node_http_namespaceFn())
+const { STATUS_CODES } = (external_node_http_namespaceFn(1))
 const GET_OR_HEAD = ['GET', 'HEAD']
 
 const defaultUserAgent = typeof __UNDICI_IS_NODE__ !== 'undefined' || typeof esbuildDetection !== 'undefined'
@@ -18652,7 +18659,7 @@ function schemeFetch (fetchParams) {
     }
     case 'blob:': {
       if (!resolveObjectURL) {
-        resolveObjectURL = (external_node_buffer_namespaceFn().resolveObjectURL)
+        resolveObjectURL = (external_node_buffer_namespaceFn(1).resolveObjectURL)
       }
 
       // 1. Let blobURLEntry be request’s current URL’s blob URL entry.
@@ -20140,8 +20147,8 @@ var fetch_request_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => 
 const { extractBody, mixinBody, cloneBody, bodyUnusable } = (body_namespaceFn())
 const { Headers, fill: fillHeaders, HeadersList, setHeadersGuard, getHeadersGuard, setHeadersList, getHeadersList } = (headers_namespaceFn())
 const { FinalizationRegistry } = (dispatcher_weakref_namespaceFn())()
-const util = (util_namespaceFn())
-const nodeUtil = (external_node_util_namespaceFn())
+const util = (util_namespaceFn(1))
+const nodeUtil = (external_node_util_namespaceFn(1))
 const {
   isValidHTTPToken,
   sameOrigin,
@@ -20161,9 +20168,9 @@ const { kEnumerableProperty, normalizedMethodRecordsBase, normalizedMethodRecord
 const { kHeaders, kSignal, kState, kDispatcher } = (fetch_symbols_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
 const { URLSerializer } = (data_url_namespaceFn())
-const { kConstruct } = (symbols_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const { getMaxListeners, setMaxListeners, getEventListeners, defaultMaxListeners } = (external_node_events_namespaceFn())
+const { kConstruct } = (symbols_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
+const { getMaxListeners, setMaxListeners, getEventListeners, defaultMaxListeners } = (external_node_events_namespaceFn(1))
 
 const kAbortController = Symbol('abortController')
 
@@ -21179,8 +21186,8 @@ var response_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 const { Headers, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = (headers_namespaceFn())
 const { extractBody, cloneBody, mixinBody, hasFinalizationRegistry, streamRegistry, bodyUnusable } = (body_namespaceFn())
-const util = (util_namespaceFn())
-const nodeUtil = (external_node_util_namespaceFn())
+const util = (util_namespaceFn(1))
+const nodeUtil = (external_node_util_namespaceFn(1))
 const { kEnumerableProperty } = util
 const {
   isValidReasonPhrase,
@@ -21200,9 +21207,9 @@ const { kState, kHeaders } = (fetch_symbols_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
 const { FormData } = (formdata_namespaceFn())
 const { URLSerializer } = (data_url_namespaceFn())
-const { kConstruct } = (symbols_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
-const { types } = (external_node_util_namespaceFn())
+const { kConstruct } = (symbols_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
+const { types } = (external_node_util_namespaceFn(1))
 
 const textEncoder = new TextEncoder('utf-8')
 
@@ -21806,14 +21813,14 @@ module.exports = {
 var fetch_util_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { Transform } = (external_node_stream_namespaceFn())
+const { Transform } = (external_node_stream_namespaceFn(1))
 const zlib = (external_node_zlib_namespaceFn())
 const { redirectStatusSet, referrerPolicySet: referrerPolicyTokens, badPortsSet } = (fetch_constants_namespaceFn())
 const { getGlobalOrigin } = (global_namespaceFn())
 const { collectASequenceOfCodePoints, collectAnHTTPQuotedString, removeChars, parseMIMEType } = (data_url_namespaceFn())
 const { performance } = (external_node_perf_hooks_namespaceFn())
-const { isBlobLike, ReadableStreamFrom, isValidHTTPToken, normalizedMethodRecordsBase } = (util_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const { isBlobLike, ReadableStreamFrom, isValidHTTPToken, normalizedMethodRecordsBase } = (util_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
 const { isUint8Array } = (types_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
 
@@ -23443,9 +23450,9 @@ module.exports = {
 var webidl_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { types, inspect } = (external_node_util_namespaceFn())
+const { types, inspect } = (external_node_util_namespaceFn(1))
 const { markAsUncloneable } = (external_node_worker_threads_namespaceFn())
-const { toUSVString } = (util_namespaceFn())
+const { toUSVString } = (util_namespaceFn(1))
 
 /** @type {import('../../../types/webidl').Webidl} */
 const webidl = {}
@@ -24451,7 +24458,7 @@ const {
   kAborted
 } = (fileapi_symbols_namespaceFn())
 const { webidl } = (webidl_namespaceFn())
-const { kEnumerableProperty } = (util_namespaceFn())
+const { kEnumerableProperty } = (util_namespaceFn(1))
 
 class FileReader extends EventTarget {
   constructor () {
@@ -24895,9 +24902,9 @@ const {
 const { ProgressEvent } = (progressevent_namespaceFn())
 const { getEncoding } = (encoding_namespaceFn())
 const { serializeAMimeType, parseMIMEType } = (data_url_namespaceFn())
-const { types } = (external_node_util_namespaceFn())
+const { types } = (external_node_util_namespaceFn(1))
 const { StringDecoder } = (external_string_decoder_namespaceFn())
-const { btoa } = (external_node_buffer_namespaceFn())
+const { btoa } = (external_node_buffer_namespaceFn(1))
 
 /** @type {PropertyDescriptor} */
 const staticPropertyDescriptors = {
@@ -25729,8 +25736,8 @@ var events_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 const { webidl } = (webidl_namespaceFn())
-const { kEnumerableProperty } = (util_namespaceFn())
-const { kConstruct } = (symbols_namespaceFn())
+const { kEnumerableProperty } = (util_namespaceFn(1))
+const { kConstruct } = (symbols_namespaceFn(1))
 const { MessagePort } = (external_node_worker_threads_namespaceFn())
 
 /**
@@ -26165,7 +26172,7 @@ var permessage_deflate_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module
 
 const { createInflateRaw, Z_DEFAULT_WINDOWBITS } = (external_node_zlib_namespaceFn())
 const { isValidClientWindowBits } = (websocket_util_namespaceFn())
-const { MessageSizeExceededError } = (errors_namespaceFn())
+const { MessageSizeExceededError } = (errors_namespaceFn(1))
 
 const tail = Buffer.from([0x00, 0x00, 0xff, 0xff])
 const kBuffer = Symbol('kBuffer')
@@ -26286,8 +26293,8 @@ module.exports = { PerMessageDeflate }
 var receiver_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
-const { Writable } = (external_node_stream_namespaceFn())
-const assert = (external_node_assert_namespaceFn())
+const { Writable } = (external_node_stream_namespaceFn(1))
+const assert = (external_node_assert_namespaceFn(1))
 const { parserStates, opcodes, states, emptyBuffer, sentCloseFrameState } = (websocket_constants_namespaceFn())
 const { kReadyState, kSentClose, kResponse, kReceivedClose } = (websocket_symbols_namespaceFn())
 const { channels } = (diagnostics_namespaceFn())
@@ -26847,7 +26854,7 @@ var websocket_util_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) =>
 const { kReadyState, kController, kResponse, kBinaryType, kWebSocketURL } = (websocket_symbols_namespaceFn())
 const { states, opcodes } = (websocket_constants_namespaceFn())
 const { ErrorEvent, createFastMessageEvent } = (events_namespaceFn())
-const { isUtf8 } = (external_node_buffer_namespaceFn())
+const { isUtf8 } = (external_node_buffer_namespaceFn(1))
 const { collectASequenceOfCodePointsFast, removeHTTPWhitespace } = (data_url_namespaceFn())
 
 /* globals Blob */
@@ -27193,9 +27200,9 @@ const {
 } = (websocket_util_namespaceFn())
 const { establishWebSocketConnection, closeWebSocketConnection } = (connection_namespaceFn())
 const { ByteParser } = (receiver_namespaceFn())
-const { kEnumerableProperty, isBlobLike } = (util_namespaceFn())
+const { kEnumerableProperty, isBlobLike } = (util_namespaceFn(1))
 const { getGlobalDispatcher } = (lib_global_namespaceFn())
-const { types } = (external_node_util_namespaceFn())
+const { types } = (external_node_util_namespaceFn(1))
 const { ErrorEvent, CloseEvent } = (events_namespaceFn())
 const { SendQueue } = (sender_namespaceFn())
 
@@ -27761,7 +27768,7 @@ module.exports = {
 });
 
 // EXTERNAL MODULE: external "node:assert"
-var external_node_assert_namespaceFn = () => {
+const external_node_assert_namespaceFn = () => {
 	return __webpack_require__(589);
 };
 
@@ -27771,7 +27778,7 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:async_hooks");
 });
 
 // EXTERNAL MODULE: external "node:buffer"
-var external_node_buffer_namespaceFn = () => {
+const external_node_buffer_namespaceFn = () => {
 	return __webpack_require__(573);
 };
 
@@ -27791,22 +27798,22 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:dns");
 });
 
 // EXTERNAL MODULE: external "node:events"
-var external_node_events_namespaceFn = () => {
+const external_node_events_namespaceFn = () => {
 	return __webpack_require__(474);
 };
 
 // EXTERNAL MODULE: external "node:http"
-var external_node_http_namespaceFn = () => {
+const external_node_http_namespaceFn = () => {
 	return __webpack_require__(67);
 };
 
 // EXTERNAL MODULE: external "node:http2"
-var external_node_http2_namespaceFn = () => {
+const external_node_http2_namespaceFn = () => {
 	return __webpack_require__(467);
 };
 
 // EXTERNAL MODULE: external "node:net"
-var external_node_net_namespaceFn = () => {
+const external_node_net_namespaceFn = () => {
 	return __webpack_require__(30);
 };
 
@@ -27816,12 +27823,12 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:perf_hooks");
 });
 
 // EXTERNAL MODULE: external "node:stream"
-var external_node_stream_namespaceFn = () => {
+const external_node_stream_namespaceFn = () => {
 	return __webpack_require__(75);
 };
 
 // EXTERNAL MODULE: external "node:tls"
-var external_node_tls_namespaceFn = () => {
+const external_node_tls_namespaceFn = () => {
 	return __webpack_require__(311);
 };
 
@@ -27831,7 +27838,7 @@ module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:url");
 });
 
 // EXTERNAL MODULE: external "node:util"
-var external_node_util_namespaceFn = () => {
+const external_node_util_namespaceFn = () => {
 	return __webpack_require__(975);
 };
 
@@ -28034,97 +28041,6 @@ function prepareKeyValueMessage(key, value) {
 
 ;// external "https"
 
-;// ./node_modules/.pnpm/@actions+http-client@4.0.0/node_modules/@actions/http-client/lib/proxy.js
-function getProxyUrl(reqUrl) {
-    const usingSsl = reqUrl.protocol === 'https:';
-    if (checkBypass(reqUrl)) {
-        return undefined;
-    }
-    const proxyVar = (() => {
-        if (usingSsl) {
-            return process.env['https_proxy'] || process.env['HTTPS_PROXY'];
-        }
-        else {
-            return process.env['http_proxy'] || process.env['HTTP_PROXY'];
-        }
-    })();
-    if (proxyVar) {
-        try {
-            return new DecodedURL(proxyVar);
-        }
-        catch (_a) {
-            if (!proxyVar.startsWith('http://') && !proxyVar.startsWith('https://'))
-                return new DecodedURL(`http://${proxyVar}`);
-        }
-    }
-    else {
-        return undefined;
-    }
-}
-function checkBypass(reqUrl) {
-    if (!reqUrl.hostname) {
-        return false;
-    }
-    const reqHost = reqUrl.hostname;
-    if (isLoopbackAddress(reqHost)) {
-        return true;
-    }
-    const noProxy = process.env['no_proxy'] || process.env['NO_PROXY'] || '';
-    if (!noProxy) {
-        return false;
-    }
-    // Determine the request port
-    let reqPort;
-    if (reqUrl.port) {
-        reqPort = Number(reqUrl.port);
-    }
-    else if (reqUrl.protocol === 'http:') {
-        reqPort = 80;
-    }
-    else if (reqUrl.protocol === 'https:') {
-        reqPort = 443;
-    }
-    // Format the request hostname and hostname with port
-    const upperReqHosts = [reqUrl.hostname.toUpperCase()];
-    if (typeof reqPort === 'number') {
-        upperReqHosts.push(`${upperReqHosts[0]}:${reqPort}`);
-    }
-    // Compare request host against noproxy
-    for (const upperNoProxyItem of noProxy
-        .split(',')
-        .map(x => x.trim().toUpperCase())
-        .filter(x => x)) {
-        if (upperNoProxyItem === '*' ||
-            upperReqHosts.some(x => x === upperNoProxyItem ||
-                x.endsWith(`.${upperNoProxyItem}`) ||
-                (upperNoProxyItem.startsWith('.') &&
-                    x.endsWith(`${upperNoProxyItem}`)))) {
-            return true;
-        }
-    }
-    return false;
-}
-function isLoopbackAddress(host) {
-    const hostLower = host.toLowerCase();
-    return (hostLower === 'localhost' ||
-        hostLower.startsWith('127.') ||
-        hostLower.startsWith('[::1]') ||
-        hostLower.startsWith('[0:0:0:0:0:0:0:1]'));
-}
-class DecodedURL extends URL {
-    constructor(url, base) {
-        super(url, base);
-        this._decodedUsername = decodeURIComponent(super.username);
-        this._decodedPassword = decodeURIComponent(super.password);
-    }
-    get username() {
-        return this._decodedUsername;
-    }
-    get password() {
-        return this._decodedPassword;
-    }
-}
-//# sourceMappingURL=proxy.js.map
 // EXTERNAL MODULE: ./node_modules/.pnpm/tunnel@0.0.6/node_modules/tunnel/index.js
 var node_modules_tunnel = __webpack_require__(23);
 ;// ./node_modules/.pnpm/undici@6.24.1/node_modules/undici/index.js
@@ -28194,7 +28110,7 @@ var MediaTypes;
  * Returns the proxy URL, depending upon the supplied url and proxy environment variables.
  * @param serverUrl  The server URL where the request will be sent. For example, https://api.github.com
  */
-function lib_getProxyUrl(serverUrl) {
+function getProxyUrl(serverUrl) {
     const proxyUrl = pm.getProxyUrl(new URL(serverUrl));
     return proxyUrl ? proxyUrl.href : '';
 }
@@ -30817,19 +30733,19 @@ function getIDToken(aud) {
 /**
  * Summary exports
  */
-
+;
 /**
  * @deprecated use core.summary
  */
-
+;
 /**
  * Path exports
  */
-
+;
 /**
  * Platform utilities exports
  */
-
+;
 //# sourceMappingURL=core.js.map
 ;// ./src/index.ts
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
