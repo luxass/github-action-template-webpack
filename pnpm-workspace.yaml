@@ -12,14 +12,14 @@ catalogs:
     "@actions/core": 3.0.1
 
   dev:
-    "@swc/core": 1.16.31
+    "@swc/core": 1.16.32
     oxfmt: 0.83.0
     oxlint: 1.98.0
     oxlint-tsgolint: 7.1.2000
     swc-loader: 0.2.7
     typescript: 7.1.2
-    webpack: 5.114.1
-    webpack-cli: 7.3.3
+    webpack: 5.114.4
+    webpack-cli: 7.3.4
 
   types:
     "@types/node": 26.6.12
