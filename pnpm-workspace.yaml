@@ -19,7 +19,7 @@ catalogs:
     swc-loader: 0.2.7
     typescript: 7.1.2
     webpack: 5.114.1
-    webpack-cli: 7.3.3
+    webpack-cli: 8.0.0
 
   types:
     "@types/node": 26.6.12
